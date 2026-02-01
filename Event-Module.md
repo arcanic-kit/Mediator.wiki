@@ -740,7 +740,7 @@ public class EventPublishingIntegrationTests : IClassFixture<WebApplicationFacto
 ## Next Steps
 
 - **[Command Module](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)** - Learn about write operations and command handling
-- **[Query Module](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)** - Implement domain events and event handling
+- **[Query Module](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)** - Learn about read operations and query handling
 - **[Pipeline Behaviors](https://github.com/arcanic-kit/Mediator/wiki/Pipeline-Behaviors)** - Advanced cross-cutting concerns
 
 ## Related Documentation
