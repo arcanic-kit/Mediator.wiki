@@ -218,15 +218,15 @@ public class GetUserQueryHandler : IQueryHandler<GetUserQuery, UserDto>
 
 ## Need Help?
 
-- ?? **[Full Documentation](https://github.com/arcanic-kit/Mediator)** - Complete feature reference
-- ?? **[Sample Projects](https://github.com/arcanic-kit/Mediator/tree/main/samples)** - Working examples  
-- ?? **[Report Issues](https://github.com/arcanic-kit/Mediator/issues)** - Bug reports and feature requests
-- ?? **[Discussions](https://github.com/arcanic-kit/Mediator/discussions)** - Community support
+- **[Full Documentation](https://github.com/arcanic-kit/Mediator)** - Complete feature reference
+- **[Sample Projects](https://github.com/arcanic-kit/Mediator/tree/main/samples)** - Working examples  
+- **[Report Issues](https://github.com/arcanic-kit/Mediator/issues)** - Bug reports and feature requests
+- **[Discussions](https://github.com/arcanic-kit/Mediator/discussions)** - Community support
 
 ## Key Benefits You're Getting
 
-??? **Modular** - Install only what you need  
-?? **Clean CQRS** - Clear separation between reads and writes  
-?? **High Performance** - Cached dispatchers and minimal overhead  
-?? **DI Ready** - First-class dependency injection support  
-?? **Type Safe** - Strong typing with compile-time safety  
+**Modular** - Install only what you need  
+**Clean CQRS** - Clear separation between reads and writes  
+**High Performance** - Cached dispatchers and minimal overhead  
+**DI Ready** - First-class dependency injection support  
+**Type Safe** - Strong typing with compile-time safety  
