@@ -1,4 +1,10 @@
 ### Introduction
-- **[Commands Module](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)** - Learn about write operations and command handling
-- **[Events Module](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)** - Implement domain events and event handling
-- **[Pipeline Behaviors](https://github.com/arcanic-kit/Mediator/wiki/PipelineBehavior)** - Advanced cross-cutting concerns
+
+- **[Home](https://github.com/arcanic-kit/Mediator/wiki/Home)**
+- **[Getting Started](https://github.com/arcanic-kit/Mediator/wiki/Getting-Started)**
+
+### Modules
+
+- **[Command](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)**
+- **[Query](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)**
+- **[Event](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)**
