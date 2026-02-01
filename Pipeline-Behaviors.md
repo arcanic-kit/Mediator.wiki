@@ -9,7 +9,6 @@ Pipeline behaviors in Arcanic Mediator provide a powerful way to implement cross
 - [Registration and Configuration](#registration-and-configuration)
 - [Execution Order](#execution-order)
 - [Best Practices](#best-practices)
-- [Common Scenarios](#common-scenarios)
 
 ## Overview
 
@@ -742,66 +741,6 @@ public class LoggingPipelineBehavior<TRequest, TResponse> : IRequestPipelineBeha
         // Logging logic
     }
 }
-```
-
-## Common Scenarios
-
-### Authentication & Authorization
-
-```csharp
-// Add to command or request pipeline
-builder.Services.AddArcanicMediator()
-    .AddRequestPipelineBehavior(typeof(AuthenticationPipelineBehavior<,>))
-    .AddCommandPipelineBehavior(typeof(AuthorizationCommandPipelineBehavior<,>));
-```
-
-### Caching
-
-```csharp
-// Add to query pipeline with memory cache
-builder.Services
-    .AddMemoryCache()
-    .AddArcanicMediator()
-    .AddQueryPipelineBehavior(typeof(CachingQueryPipelineBehavior<,>));
-```
-
-### Database Transactions
-
-```csharp
-// Add to command pipeline with EF Core
-builder.Services
-    .AddDbContext<ApplicationDbContext>()
-    .AddArcanicMediator()
-    .AddCommandPipelineBehavior(typeof(TransactionCommandPipelineBehavior<,>));
-```
-
-### Validation with FluentValidation
-
-```csharp
-// Add validators and validation pipeline
-builder.Services
-    .AddValidatorsFromAssembly(Assembly.GetExecutingAssembly())
-    .AddArcanicMediator()
-    .AddRequestPipelineBehavior(typeof(ValidationRequestPipelineBehavior<,>));
-```
-
-### Monitoring & Metrics
-
-```csharp
-// Add global monitoring
-builder.Services
-    .AddSingleton<IMetricsCollector, MetricsCollector>()
-    .AddArcanicMediator()
-    .AddPipelineBehavior(typeof(GlobalMetricsPipelineBehavior<,>));
-```
-
-### Retry Logic for Events
-
-```csharp
-// Add retry logic for event processing
-builder.Services
-    .AddArcanicMediator()
-    .AddEventPipelineBehavior(typeof(RetryEventPipelineBehavior<,>));
 ```
 
 ---
