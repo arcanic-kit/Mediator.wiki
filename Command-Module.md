@@ -1113,7 +1113,7 @@ public class CreateProductCommandIntegrationTests : IClassFixture<WebApplication
 
 ## Next Steps
 
-- **[Events Module](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)** - Learn about domain events and event handling
+- **[Event Module](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)** - Learn about domain events and event handling
 - **[Query Module](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)** - Implement read operations with queries
 - **[Pipeline Behaviors](https://github.com/arcanic-kit/Mediator/wiki/PipelineBehavior)** - Advanced cross-cutting concerns
 
