@@ -17,3 +17,5 @@
 ### Practical Guides
 
 - **[Testing](https://github.com/arcanic-kit/Mediator/wiki/Testing)**
+- **[Best Practices](https://github.com/arcanic-kit/Mediator/wiki/Best-Practices)**
+
