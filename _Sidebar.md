@@ -8,3 +8,7 @@
 - **[Command](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)**
 - **[Query](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)**
 - **[Event](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)**
+
+### Advanced Concepts
+
+- **[PipelineBehavior](https://github.com/arcanic-kit/Mediator/wiki/PipelineBehavior)**
