@@ -11,4 +11,4 @@
 
 ### Advanced Concepts
 
-- **[PipelineBehavior](https://github.com/arcanic-kit/Mediator/wiki/PipelineBehavior)**
+- **[Pipeline Behaviors](https://github.com/arcanic-kit/Mediator/wiki/Pipeline-Behaviors)**
