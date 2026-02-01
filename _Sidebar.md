@@ -16,4 +16,4 @@
 
 ### Practical Guides
 
-- **[Pre and Post Handlers](https://github.com/arcanic-kit/Mediator/wiki/Testing)**
+- **[Testing](https://github.com/arcanic-kit/Mediator/wiki/Testing)**
