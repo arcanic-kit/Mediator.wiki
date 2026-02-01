@@ -1399,12 +1399,12 @@ public class TestHandlerA : ICommandPreHandler<TestRequest>
 
 ## Next Steps
 
-- **[Commands Module](Commands.md)** - Learn about command-specific pre/post handlers
-- **[Queries Module](Queries.md)** - Learn about query-specific pre/post handlers
-- **[Events Module](Events.md)** - Learn about event-specific pre/post handlers
-- **[Pipeline Behaviors](PipelineBehaviors.md)** - Advanced pipeline processing
+- **[Command Module](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)** - Learn about command-specific pre/post handlers
+- **[Query Module](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)** - Learn about query-specific pre/post handlers
+- **[Event Module](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)** - Learn about event-specific pre/post handlers
+- **[Pipeline Behaviors](https://github.com/arcanic-kit/Mediator/wiki/Pipeline-Behaviors)** - Advanced pipeline processing
 
 ## Related Documentation
 
-- **[Getting Started](README.md)** - Basic setup and first steps
+- **[Getting Started](https://github.com/arcanic-kit/Mediator/wiki/Getting-Started)** - Basic setup and first steps
 - **[Sample Projects](https://github.com/arcanic-kit/Mediator/tree/main/samples)** - Complete examples
