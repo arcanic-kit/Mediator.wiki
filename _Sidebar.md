@@ -1,4 +1,4 @@
-**Introduction**
+### Introduction
 
 - **[Home](https://github.com/arcanic-kit/Mediator/wiki/Home)**
 - **[Getting Started](https://github.com/arcanic-kit/Mediator/wiki/Getting-Started)**
