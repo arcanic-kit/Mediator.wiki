@@ -747,13 +747,10 @@ public class LoggingPipelineBehavior<TRequest, TResponse> : IRequestPipelineBeha
 
 ## Next Steps
 
-- **[Pre and Post Handlers](PrePostHandlers.md)** - Learn about handler-specific behaviors
-- **[Advanced Configuration](Configuration.md)** - Customize service lifetimes and settings
-- **[Performance Tips](Performance.md)** - Optimize your mediator setup
-- **[Testing Strategies](Testing.md)** - Test pipeline behaviors effectively
+- **[Pre and Post Handlers](https://github.com/arcanic-kit/Mediator/wiki/Pre and Post Handlers)** - Learn about handler-specific behaviors
+- **[Testing](https://github.com/arcanic-kit/Mediator/wiki/Testing)** - Test pipeline behaviors effectively
 
 ## Related Documentation
 
-- **[Getting Started](README.md)** - Basic setup and first steps
-- **[Events Guide](Events.md)** - Working with domain events
+- **[Getting Started](https://github.com/arcanic-kit/Mediator/wiki/Getting-Started)** - Basic setup and first steps
 - **[Sample Projects](https://github.com/arcanic-kit/Mediator/tree/main/samples)** - Complete examples
