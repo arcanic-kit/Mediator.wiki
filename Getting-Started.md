@@ -1,5 +1,3 @@
-# Getting Started with Arcanic Mediator
-
 Welcome to Arcanic Mediator! This guide will help you get up and running with a high-performance, modular mediator pattern implementation for .NET that provides clean separation of concerns through CQRS and event-driven architecture.
 
 ## Prerequisites
