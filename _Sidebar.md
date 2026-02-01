@@ -5,9 +5,9 @@
 
 ### Modules
 
-- **[Command](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)**
-- **[Query](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)**
-- **[Event](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)**
+- **[Command Module](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)**
+- **[Query Module](https://github.com/arcanic-kit/Mediator/wiki/Query-Module)**
+- **[Event Module](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)**
 
 ### Advanced Concepts
 
