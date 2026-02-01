@@ -1,5 +1,3 @@
-## What is Arcanic Mediator?
-
 Arcanic Mediator is a comprehensive implementation of the **Mediator Pattern** specifically designed for modern .NET applications. It acts as a central communication hub that decouples your application components by eliminating direct dependencies between objects, promoting loose coupling and high cohesion.
 
 ### The Problem It Solves
