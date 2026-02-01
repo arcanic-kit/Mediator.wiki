@@ -1409,10 +1409,9 @@ public class GetUserByIdQueryIntegrationTests : IClassFixture<WebApplicationFact
 
 ## Next Steps
 
-- **[Commands Module](Commands.md)** - Learn about write operations and command handling
-- **[Events Module](Events.md)** - Implement domain events and event handling
-- **[Pipeline Behaviors](PipelineBehaviors.md)** - Advanced cross-cutting concerns
-- **[Configuration](Configuration.md)** - Advanced configuration options
+- **[Commands Module](https://github.com/arcanic-kit/Mediator/wiki/Command-Module)** - Learn about write operations and command handling
+- **[Events Module](https://github.com/arcanic-kit/Mediator/wiki/Event-Module)** - Implement domain events and event handling
+- **[Pipeline Behaviors](https://github.com/arcanic-kit/Mediator/wiki/PipelineBehavior)** - Advanced cross-cutting concerns
 
 ## Related Documentation
 
