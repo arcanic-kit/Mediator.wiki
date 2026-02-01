@@ -13,3 +13,7 @@
 
 - **[Pre and Post Handlers](https://github.com/arcanic-kit/Mediator/wiki/Pre-and-Post-Handlers)**
 - **[Pipeline Behaviors](https://github.com/arcanic-kit/Mediator/wiki/Pipeline-Behaviors)**
+
+### Practical Guides
+
+- **[Pre and Post Handlers](https://github.com/arcanic-kit/Mediator/wiki/Testing)**
