@@ -1,6 +1,6 @@
 ### Introduction
 
-- **[Home](https://github.com/arcanic-kit/Mediator/wiki/Home)**
+- **[What is Arcanic Mediator](https://github.com/arcanic-kit/Mediator/wiki/What-is-Arcanic-Mediator)**
 - **[Getting Started](https://github.com/arcanic-kit/Mediator/wiki/Getting-Started)**
 
 ### Modules
