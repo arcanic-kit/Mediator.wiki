@@ -1,5 +1,3 @@
-# Pipeline Behaviors
-
 Pipeline behaviors in Arcanic Mediator provide a powerful way to implement cross-cutting concerns that execute around your message handlers. They follow the decorator pattern and allow you to add functionality like logging, validation, caching, authorization, and more without cluttering your business logic.
 
 ## Table of Contents
