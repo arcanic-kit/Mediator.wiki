@@ -187,12 +187,12 @@ using Arcanic.Mediator.Event.Abstractions;
 public class UserService
 {
     private readonly IUserRepository _userRepository;
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPublisher _publisher;
 
-    public UserService(IUserRepository userRepository, IEventPublisher eventPublisher)
+    public UserService(IUserRepository userRepository, IPublisher publisher)
     {
         _userRepository = userRepository;
-        _eventPublisher = eventPublisher;
+        _publisher = publisher;
     }
 
     public async Task<int> CreateUserAsync(CreateUserRequest request, CancellationToken cancellationToken = default)
@@ -209,7 +209,7 @@ public class UserService
         await _userRepository.SaveChangesAsync(cancellationToken);
 
         // Publish user created event
-        await _eventPublisher.PublishAsync(new UserCreatedEvent
+        await _publisher.PublishAsync(new UserCreatedEvent
         {
             UserId = user.Id,
             Email = user.Email,
@@ -225,12 +225,12 @@ public class UserService
 public class OrderService
 {
     private readonly IOrderRepository _orderRepository;
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPublisher _publisher;
 
-    public OrderService(IOrderRepository orderRepository, IEventPublisher eventPublisher)
+    public OrderService(IOrderRepository orderRepository, IPublisher publisher)
     {
         _orderRepository = orderRepository;
-        _eventPublisher = eventPublisher;
+        _publisher = publisher;
     }
 
     public async Task<int> PlaceOrderAsync(PlaceOrderRequest request, CancellationToken cancellationToken = default)
@@ -247,7 +247,7 @@ public class OrderService
         await _orderRepository.SaveChangesAsync(cancellationToken);
 
         // Publish order placed event
-        await _eventPublisher.PublishAsync(new OrderPlacedEvent
+        await _publisher.PublishAsync(new OrderPlacedEvent
         {
             OrderId = order.Id,
             CustomerId = order.CustomerId,
@@ -359,12 +359,12 @@ public class OrderShippedEmailHandler : IEventHandler<OrderShippedEvent>
 public class OrderPlacedInventoryUpdateHandler : IEventHandler<OrderPlacedEvent>
 {
     private readonly IInventoryService _inventoryService;
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPublisher _publisher;
 
-    public OrderPlacedInventoryUpdateHandler(IInventoryService inventoryService, IEventPublisher eventPublisher)
+    public OrderPlacedInventoryUpdateHandler(IInventoryService inventoryService, IPublisher publisher)
     {
         _inventoryService = inventoryService;
-        _eventPublisher = eventPublisher;
+        _publisher = publisher;
     }
 
     public async Task HandleAsync(OrderPlacedEvent request, CancellationToken cancellationToken = default)
@@ -374,7 +374,7 @@ public class OrderPlacedInventoryUpdateHandler : IEventHandler<OrderPlacedEvent>
         var newStock = await _inventoryService.GetStockAsync(request.ProductId, cancellationToken);
 
         // Publish stock updated event
-        await _eventPublisher.PublishAsync(new ProductStockUpdatedEvent
+        await _publisher.PublishAsync(new ProductStockUpdatedEvent
         {
             ProductId = request.ProductId,
             PreviousStock = previousStock,
