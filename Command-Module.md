@@ -133,7 +133,7 @@ public class CreateProductCommandHandler : ICommandHandler<CreateProductCommand,
         await _productRepository.AddAsync(product, cancellationToken);
 
         // Publish domain event
-        await _eventPublisher.PublishAsync(new ProductCreatedEvent
+        await _publisher.PublishAsync(new ProductCreatedEvent
         {
             ProductId = product.Id,
             Name = product.Name,
@@ -978,7 +978,7 @@ public class CreateOrderCommandHandler : ICommandHandler<CreateOrderCommand, int
     private readonly IOrderRepository _orderRepository;
     private readonly IProductRepository _productRepository;
     private readonly IInventoryService _inventoryService;
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPublisher _publisher;
     private readonly ILogger<CreateOrderCommandHandler> _logger;
 
     // Inject only what you need
@@ -986,13 +986,13 @@ public class CreateOrderCommandHandler : ICommandHandler<CreateOrderCommand, int
         IOrderRepository orderRepository,
         IProductRepository productRepository,
         IInventoryService inventoryService,
-        IEventPublisher eventPublisher,
+        IPublisher publisher,
         ILogger<CreateOrderCommandHandler> logger)
     {
         _orderRepository = orderRepository;
         _productRepository = productRepository;
         _inventoryService = inventoryService;
-        _eventPublisher = eventPublisher;
+        _publisher = publisher;
         _logger = logger;
     }
 }
@@ -1025,14 +1025,14 @@ public class UpdateProductCommand : ICommand
 public class CreateProductCommandHandlerTests
 {
     private readonly Mock<IProductRepository> _mockProductRepository;
-    private readonly Mock<IEventPublisher> _mockEventPublisher;
+    private readonly Mock<IPublisher> _mockPublisher;
     private readonly CreateProductCommandHandler _handler;
 
     public CreateProductCommandHandlerTests()
     {
         _mockProductRepository = new Mock<IProductRepository>();
-        _mockEventPublisher = new Mock<IEventPublisher>();
-        _handler = new CreateProductCommandHandler(_mockProductRepository.Object, _mockEventPublisher.Object);
+        _mockPublisher = new Mock<IPublisher>();
+        _handler = new CreateProductCommandHandler(_mockProductRepository.Object, _mockPublisher.Object);
     }
 
     [Fact]
@@ -1061,7 +1061,7 @@ public class CreateProductCommandHandlerTests
             p.Price == command.Price), 
             It.IsAny<CancellationToken>()), Times.Once);
 
-        _mockEventPublisher.Verify(x => x.PublishAsync(It.IsAny<ProductCreatedEvent>(), 
+        _mockPublisher.Verify(x => x.PublishAsync(It.IsAny<ProductCreatedEvent>(), 
             It.IsAny<CancellationToken>()), Times.Once);
     }
 }
