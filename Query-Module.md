@@ -238,17 +238,17 @@ using Arcanic.Mediator.Query.Abstractions;
 [Route("api/[controller]")]
 public class UsersController : ControllerBase
 {
-    private readonly IQueryMediator _queryMediator;
+    private readonly IMediator _mediator;
 
-    public UsersController(IQueryMediator queryMediator)
+    public UsersController(IMediator mediator)
     {
-        _queryMediator = queryMediator;
+        _mediator = mediator;
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<UserDto>> GetUser(int id)
     {
-        var user = await _queryMediator.SendAsync(new GetUserByIdQuery { UserId = id });
+        var user = await _mediator.SendAsync(new GetUserByIdQuery { UserId = id });
         return Ok(user);
     }
 }
@@ -257,11 +257,11 @@ public class UsersController : ControllerBase
 [Route("api/[controller]")]
 public class ProductsController : ControllerBase
 {
-    private readonly IQueryMediator _queryMediator;
+    private readonly IMediator _mediator;
 
-    public ProductsController(IQueryMediator queryMediator)
+    public ProductsController(IMediator mediator)
     {
-        _queryMediator = queryMediator;
+        _mediator = mediator;
     }
 
     [HttpGet]
@@ -279,7 +279,7 @@ public class ProductsController : ControllerBase
             SearchTerm = searchTerm
         };
 
-        var products = await _queryMediator.SendAsync(query);
+        var products = await _mediator.SendAsync(query);
         return Ok(products);
     }
 }
@@ -288,11 +288,11 @@ public class ProductsController : ControllerBase
 [Route("api/[controller]")]
 public class OrdersController : ControllerBase
 {
-    private readonly IQueryMediator _queryMediator;
+    private readonly IMediator _mediator;
 
-    public OrdersController(IQueryMediator queryMediator)
+    public OrdersController(IMediator mediator)
     {
-        _queryMediator = queryMediator;
+        _mediator = mediator;
     }
 
     [HttpGet("customer/{customerId}")]
@@ -312,7 +312,7 @@ public class OrdersController : ControllerBase
             SortDescending = sortDescending
         };
 
-        var result = await _queryMediator.SendAsync(query);
+        var result = await _mediator.SendAsync(query);
         return Ok(result);
     }
 }
