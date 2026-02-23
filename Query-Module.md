@@ -232,7 +232,7 @@ var app = builder.Build();
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;
-using Arcanic.Mediator.Query.Abstractions;
+using Arcanic.Mediator.Request.Abstractions;
 
 [ApiController]
 [Route("api/[controller]")]
