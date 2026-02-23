@@ -106,32 +106,29 @@ public class GetUserQueryHandler : IQueryHandler<GetUserQuery, UserDto>
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;
-using Arcanic.Mediator.Command.Abstractions;
-using Arcanic.Mediator.Query.Abstractions;
+using Arcanic.Mediator.Request.Abstractions;
 
 [ApiController]
 [Route("[controller]")]
 public class UsersController : ControllerBase
 {
-    private readonly ICommandMediator _commandMediator;
-    private readonly IQueryMediator _queryMediator;
+    private readonly IMediator _mediator;
 
-    public UsersController(ICommandMediator commandMediator, IQueryMediator queryMediator)
+    public UsersController(IMediator mediator)
     {
-        _commandMediator = commandMediator;
-        _queryMediator = queryMediator;
+        _mediator = mediator;
     }
 
     [HttpGet("{id}")]
     public async Task<UserDto> GetUser(int id)
     {
-        return await _queryMediator.SendAsync(new GetUserQuery { Id = id });
+        return await _mediator.SendAsync(new GetUserQuery { Id = id });
     }
 
     [HttpPost]
     public async Task<int> CreateUser(CreateUserCommand command)
     {
-        return await _commandMediator.SendAsync(command);
+        return await _mediator.SendAsync(command);
     }
 }
 ```
@@ -175,11 +172,11 @@ Now that you have the basics working, explore these advanced features:
 ```csharp
 public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand, int>
 {
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPublisher _publisher;
 
-    public CreateUserCommandHandler(IEventPublisher eventPublisher)
+    public CreateUserCommandHandler(IPublisher publisher)
     {
-        _eventPublisher = eventPublisher;
+        _publisher = publisher;
     }
 
     public async Task<int> HandleAsync(CreateUserCommand request, CancellationToken cancellationToken = default)
@@ -188,7 +185,7 @@ public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand, int>
         var userId = 123;
         
         // Publish domain event
-        await _eventPublisher.PublishAsync(new UserCreatedEvent 
+        await _publisher.PublishAsync(new UserCreatedEvent 
         { 
             UserId = userId, 
             Name = request.Name,
