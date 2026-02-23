@@ -111,12 +111,12 @@ public class CreateUserCommandHandler : ICommandHandler<CreateUserCommand>
 public class CreateProductCommandHandler : ICommandHandler<CreateProductCommand, int>
 {
     private readonly IProductRepository _productRepository;
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPublisher _publisher;
 
-    public CreateProductCommandHandler(IProductRepository productRepository, IEventPublisher eventPublisher)
+    public CreateProductCommandHandler(IProductRepository productRepository, IPublisher publisher)
     {
         _productRepository = productRepository;
-        _eventPublisher = eventPublisher;
+        _publisher = publisher;
     }
 
     public async Task<int> HandleAsync(CreateProductCommand request, CancellationToken cancellationToken = default)
