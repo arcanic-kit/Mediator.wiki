@@ -155,16 +155,6 @@ curl -X POST https://localhost:7071/users \
 ? **Built** a clean API with CQRS separation  
 ? **Tested** your implementation  
 
-## Next Steps
-
-Now that you have the basics working, explore these advanced features:
-
-- **[Events and Domain Events](Events-Guide)** - Publish and handle domain events
-- **[Pipeline Behaviors](Pipeline-Behaviors)** - Add cross-cutting concerns like logging, caching, and validation
-- **[Pre and Post Handlers](Pre-Post-Handlers)** - Implement validation and notification logic
-- **[Advanced Configuration](Configuration)** - Customize service lifetimes and other settings
-- **[Performance Optimization](Performance-Tips)** - Best practices for high-performance applications
-
 ## Common Patterns
 
 ### Command with Event Publishing
@@ -225,3 +215,10 @@ public class GetUserQueryHandler : IQueryHandler<GetUserQuery, UserDto>
 **High Performance** - Cached dispatchers and minimal overhead  
 **DI Ready** - First-class dependency injection support  
 **Type Safe** - Strong typing with compile-time safety  
+
+## Next Steps
+
+Now that you have the basics working, explore these advanced features:
+
+- **[Events and Domain Events](Events-Guide)** - Publish and handle domain events
+- **[Pipeline Behaviors](Pipeline-Behaviors)** - Add cross-cutting concerns like logging, caching, and validation
