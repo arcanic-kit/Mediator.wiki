@@ -72,7 +72,7 @@ public class ProductControllerTests
     public async Task CreateProduct_Should_ReturnProductId()
     {
         // Arrange
-        var mockMediator = new Mock<ICommandMediator>();
+        var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(m => m.SendAsync(It.IsAny<CreateProductCommand>()))
                    .ReturnsAsync(123);
         
