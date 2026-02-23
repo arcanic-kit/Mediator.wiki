@@ -163,23 +163,23 @@ var app = builder.Build();
 
 ```csharp
 using Microsoft.AspNetCore.Mvc;
-using Arcanic.Mediator.Command.Abstractions;
+using Arcanic.Mediator.Request.Abstractions;
 
 [ApiController]
 [Route("api/[controller]")]
 public class UsersController : ControllerBase
 {
-    private readonly ICommandMediator _commandMediator;
+    private readonly IMediator _mediator;
 
-    public UsersController(ICommandMediator commandMediator)
+    public UsersController(IMediator mediator)
     {
-        _commandMediator = commandMediator;
+        _mediator = mediator;
     }
 
     [HttpPost]
     public async Task<IActionResult> CreateUser(CreateUserCommand command)
     {
-        await _commandMediator.SendAsync(command);
+        await _mediator.SendAsync(command);
         return Ok();
     }
 }
@@ -188,17 +188,17 @@ public class UsersController : ControllerBase
 [Route("api/[controller]")]
 public class ProductsController : ControllerBase
 {
-    private readonly ICommandMediator _commandMediator;
+    private readonly IMediator _mediator;
 
-    public ProductsController(ICommandMediator commandMediator)
+    public ProductsController(IMediator mediator)
     {
-        _commandMediator = commandMediator;
+        _mediator = mediator;
     }
 
     [HttpPost]
     public async Task<ActionResult<int>> CreateProduct(CreateProductCommand command)
     {
-        var productId = await _commandMediator.SendAsync(command);
+        var productId = await _mediator.SendAsync(command);
         return CreatedAtAction(nameof(GetProduct), new { id = productId }, productId);
     }
 }
@@ -299,7 +299,7 @@ public class ProcessOrderCommandHandler : ICommandHandler<ProcessOrderCommand, O
     private readonly IProductRepository _productRepository;
     private readonly IInventoryService _inventoryService;
     private readonly IPaymentService _paymentService;
-    private readonly IEventPublisher _eventPublisher;
+    private readonly IPublisher _publisher;
     private readonly ILogger<ProcessOrderCommandHandler> _logger;
 
     public ProcessOrderCommandHandler(
@@ -307,14 +307,14 @@ public class ProcessOrderCommandHandler : ICommandHandler<ProcessOrderCommand, O
         IProductRepository productRepository,
         IInventoryService inventoryService,
         IPaymentService paymentService,
-        IEventPublisher eventPublisher,
+        IPublisher publisher,
         ILogger<ProcessOrderCommandHandler> logger)
     {
         _orderRepository = orderRepository;
         _productRepository = productRepository;
         _inventoryService = inventoryService;
         _paymentService = paymentService;
-        _eventPublisher = eventPublisher;
+        _publisher = publisher;
         _logger = logger;
     }
 
@@ -392,7 +392,7 @@ public class ProcessOrderCommandHandler : ICommandHandler<ProcessOrderCommand, O
             await _orderRepository.UpdateAsync(order, cancellationToken);
 
             // Publish events
-            await _eventPublisher.PublishAsync(new OrderCreatedEvent
+            await _publisher.PublishAsync(new OrderCreatedEvent
             {
                 OrderId = order.Id,
                 CustomerId = order.CustomerId,
